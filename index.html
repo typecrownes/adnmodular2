@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADN MODULAR — Arquitectura del Futuro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a09;
+  --graphite:#1a1a18;
+  --charcoal:#2d2d2a;
+  --stone:#4a4a45;
+  --ash:#8a8a82;
+  --sand:#c4b89a;
+  --cream:#f0ece3;
+  --white:#faf9f7;
+  --wood:#8b6f47;
+  --amber:#c4883a;
+  --green:#3d5c3a;
+  --accent:#d4a853;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(212,168,83,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:2rem 4rem;mix-blend-mode:normal;background:linear-gradient(to bottom,rgba(10,10,9,0.9),transparent)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.15em;color:var(--white)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--ash);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:var(--black);padding:0.6rem 1.5rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all 0.3s}
+.nav-cta:hover{background:var(--white)}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:flex-end;padding:6rem 4rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a09 0%,#1a1510 40%,#0d1208 100%);overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,168,83,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,0.04) 1px,transparent 1px);background-size:80px 80px;opacity:0.6}
+.hero-arc{position:absolute;right:-10%;bottom:-20%;width:70%;height:70%;border:1px solid rgba(212,168,83,0.08);border-radius:50%;pointer-events:none}
+.hero-arc2{position:absolute;right:-5%;bottom:-30%;width:55%;height:55%;border:1px solid rgba(212,168,83,0.05);border-radius:50%}
+.module-visual{position:absolute;right:0;top:0;bottom:0;width:55%;background:linear-gradient(to left,rgba(10,10,9,0),var(--black));z-index:2}
+.module-blocks{position:absolute;right:4%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:1}
+.mod-block{border:1px solid rgba(212,168,83,0.15);background:rgba(26,26,24,0.8);padding:0;overflow:hidden;transition:all 0.5s}
+.mod-block:hover{border-color:rgba(212,168,83,0.5);transform:translateY(-4px)}
+.mod-block.large{grid-column:span 2;height:200px}
+.mod-block.small{height:140px}
+.mod-block-inner{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;background:linear-gradient(135deg,#1e1c17 0%,#12110e 100%)}
+.mod-tag{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem}
+.mod-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--cream)}
+.mod-dims{font-size:0.7rem;color:var(--ash);margin-top:0.2rem}
+.arch-lines{position:absolute;left:0;top:0;bottom:0;width:45%;overflow:hidden;z-index:1}
+.arch-line{position:absolute;height:1px;background:linear-gradient(to right,transparent,rgba(212,168,83,0.15),transparent);left:5%;right:5%;animation:lineScan 8s ease-in-out infinite}
+.arch-line:nth-child(1){top:20%;animation-delay:0s}
+.arch-line:nth-child(2){top:40%;animation-delay:2s}
+.arch-line:nth-child(3){top:60%;animation-delay:4s}
+.arch-line:nth-child(4){top:80%;animation-delay:6s}
+@keyframes lineScan{0%,100%{opacity:0;transform:scaleX(0)}50%{opacity:1;transform:scaleX(1)}}
+.hero-content{position:relative;z-index:3;max-width:600px}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--accent)}
+.hero-eyebrow-text{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent)}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7rem);line-height:0.95;letter-spacing:0.02em;margin-bottom:1.5rem}
+.hero-h1 em{font-style:normal;color:var(--accent);display:block}
+.hero-sub{color:var(--ash);font-size:1rem;line-height:1.7;max-width:380px;margin-bottom:2.5rem;font-weight:300}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--black);padding:1rem 2.5rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all 0.3s;display:inline-block}
+.btn-primary:hover{background:var(--white);transform:translateY(-2px)}
+.btn-outline{border:1px solid rgba(255,255,255,0.2);color:var(--white);padding:1rem 2rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;display:inline-block}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{position:absolute;bottom:3rem;right:4rem;z-index:3;display:flex;gap:3rem}
+.hero-stat{text-align:right}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);line-height:1}
+.hero-stat-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ash)}
+.scroll-indicator{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.7)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-text{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ash)}
+
+/* MARQUEE */
+.marquee-bar{background:var(--accent);padding:0.8rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 25s linear infinite}
+.marquee-item{display:inline-flex;align-items:center;gap:1.5rem;padding:0 2rem;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--black);font-weight:500}
+.marquee-dot{width:4px;height:4px;background:var(--black);border-radius:50%;opacity:0.4}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS COMMON */
+section{padding:7rem 4rem}
+.section-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.section-eyebrow-line{width:30px;height:1px;background:var(--accent)}
+.section-eyebrow-text{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;margin-bottom:1.5rem}
+.section-body{color:var(--ash);line-height:1.8;font-weight:300;max-width:520px}
+
+/* SOBRE NOSOTROS */
+.about{background:var(--graphite);position:relative;overflow:hidden}
+.about-bg-text{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:18vw;color:rgba(255,255,255,0.02);letter-spacing:-0.05em;pointer-events:none;user-select:none;white-space:nowrap}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.stat-card{border-left:2px solid var(--accent);padding:1.2rem 1.5rem;background:rgba(10,10,9,0.4)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--white);line-height:1}
+.stat-label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ash);margin-top:0.3rem}
+.about-visual{position:relative}
+.about-main-img{width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,#1e1c17 0%,#2d2920 50%,#151410 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-corner{position:absolute;width:60px;height:60px;border-color:var(--accent);border-style:solid;opacity:0.5}
+.about-corner.tl{top:1rem;left:1rem;border-width:1px 0 0 1px}
+.about-corner.br{bottom:1rem;right:1rem;border-width:0 1px 1px 0}
+.about-label{position:absolute;bottom:1.5rem;left:1.5rem;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent)}
+.fab-icon{width:120px;height:120px;border:1px solid rgba(212,168,83,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.fab-icon svg{width:60px;height:60px;stroke:rgba(212,168,83,0.6);fill:none;stroke-width:1}
+.about-accent-card{position:absolute;right:-2rem;top:2rem;background:var(--accent);padding:1.5rem 2rem;width:180px}
+.about-accent-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--black);line-height:1}
+.about-accent-label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:0.2rem}
+
+/* CATÁLOGO */
+.catalog{background:var(--black)}
+.catalog-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:2rem}
+.filters{display:flex;gap:0.6rem;flex-wrap:wrap}
+.filter-btn{padding:0.5rem 1.2rem;border:1px solid rgba(255,255,255,0.1);background:transparent;color:var(--ash);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;font-family:'DM Sans',sans-serif}
+.filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(212,168,83,0.05)}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06)}
+.model-card{background:var(--black);position:relative;overflow:hidden;group:1}
+.model-card:hover .model-overlay{opacity:1}
+.model-card:hover .model-img-inner{transform:scale(1.05)}
+.model-img{aspect-ratio:4/3;overflow:hidden;background:var(--graphite);position:relative}
+.model-img-inner{width:100%;height:100%;transition:transform 0.6s ease;display:flex;align-items:center;justify-content:center;position:relative}
+.model-schematic{width:100%;height:100%;position:absolute;inset:0}
+.model-overlay{position:absolute;inset:0;background:rgba(10,10,9,0.85);display:flex;align-items:center;justify-content:center;gap:1rem;opacity:0;transition:opacity 0.4s}
+.model-action{border:1px solid rgba(255,255,255,0.3);color:var(--white);padding:0.6rem 1.2rem;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.3s}
+.model-action:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.model-info{padding:1.5rem}
+.model-badge{display:inline-block;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.3);color:var(--accent);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.3rem 0.7rem;margin-bottom:0.8rem}
+.model-name{font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:0.3rem;color:var(--white)}
+.model-desc{font-size:0.8rem;color:var(--ash);line-height:1.6;margin-bottom:1rem}
+.model-meta{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.06)}
+.model-price{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--accent)}
+.model-price-label{font-size:0.6rem;color:var(--ash);text-transform:uppercase;letter-spacing:0.1em}
+.model-cta-small{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:2px;transition:all 0.3s}
+.model-cta-small:hover{color:var(--accent);border-color:var(--accent)}
+
+/* EXPERIENCIA */
+.experience{background:var(--graphite);overflow:hidden;position:relative}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.exp-viewer{aspect-ratio:1;background:var(--black);position:relative;border:1px solid rgba(212,168,83,0.1);overflow:hidden}
+.exp-viewer-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.module-3d{width:200px;height:200px;position:relative;transform-style:preserve-3d;animation:rotate3d 20s linear infinite}
+@keyframes rotate3d{from{transform:rotateY(0) rotateX(15deg)}to{transform:rotateY(360deg) rotateX(15deg)}}
+.face{position:absolute;width:200px;height:200px;border:1px solid rgba(212,168,83,0.3);background:rgba(26,26,18,0.7);display:flex;align-items:center;justify-content:center}
+.face.front{transform:translateZ(100px)}
+.face.back{transform:translateZ(-100px) rotateY(180deg)}
+.face.left{transform:translateX(-100px) rotateY(-90deg)}
+.face.right{transform:translateX(100px) rotateY(90deg)}
+.face.top{transform:translateY(-100px) rotateX(90deg)}
+.face.bottom{transform:translateY(100px) rotateX(-90deg)}
+.face-label{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:rgba(212,168,83,0.4);letter-spacing:0.1em}
+.exp-controls{display:flex;flex-direction:column;gap:0.8rem;padding:1.5rem}
+.exp-control-item{display:flex;align-items:center;justify-content:space-between;padding:0.8rem;border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:all 0.3s}
+.exp-control-item:hover{border-color:rgba(212,168,83,0.3);background:rgba(212,168,83,0.03)}
+.exp-control-item.active{border-color:var(--accent)}
+.exp-control-label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ash)}
+.exp-control-value{font-size:0.75rem;color:var(--accent)}
+.exp-hud{position:absolute;top:1rem;left:1rem;display:flex;flex-direction:column;gap:0.5rem;z-index:2}
+.hud-line{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(212,168,83,0.5)}
+.exp-crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.exp-crosshair::before,.exp-crosshair::after{content:'';position:absolute;background:rgba(212,168,83,0.2)}
+.exp-crosshair::before{width:1px;height:60px;top:-30px;left:0}
+.exp-crosshair::after{width:60px;height:1px;left:-30px;top:0}
+
+/* TURISMO */
+.tourism{background:var(--black)}
+.tourism-header{text-align:center;margin-bottom:4rem}
+.tourism-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tour-card{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--graphite);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem}
+.tour-card-bg{position:absolute;inset:0;opacity:0.4;transition:opacity 0.4s}
+.tour-card:hover .tour-card-bg{opacity:0.6}
+.tour-card-bg.mountains{background:linear-gradient(135deg,#1a2a1a,#2d4a2d,#0d1a0d)}
+.tour-card-bg.desert{background:linear-gradient(135deg,#2a1a0d,#4a3015,#1a0d05)}
+.tour-card-bg.coast{background:linear-gradient(135deg,#0d1a2a,#154070,#071020)}
+.tour-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.95),transparent 60%)}
+.tour-tag{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;position:relative;z-index:2}
+.tour-title{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:0.5rem;position:relative;z-index:2}
+.tour-body{font-size:0.78rem;color:var(--ash);line-height:1.6;position:relative;z-index:2;margin-bottom:1rem}
+.tour-link{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:0.5rem;position:relative;z-index:2;transition:gap 0.3s}
+.tour-link:hover{gap:1rem}
+.tour-link-arrow{transition:transform 0.3s}
+.tour-card:hover .tour-link-arrow{transform:translateX(4px)}
+.tour-card.featured{grid-column:span 1;grid-row:span 2;aspect-ratio:auto}
+
+/* PROCESO / INDUSTRIAL */
+.process{background:var(--graphite)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:4rem}
+.process-steps::before{content:'';position:absolute;top:2.5rem;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(212,168,83,0.3),var(--accent),rgba(212,168,83,0.3),transparent)}
+.step{padding:4rem 2rem 2rem;position:relative;border-right:1px solid rgba(255,255,255,0.05)}
+.step:last-child{border-right:none}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(212,168,83,0.15);line-height:1;position:absolute;top:0;right:1.5rem}
+.step-dot{width:12px;height:12px;background:var(--accent);border-radius:50%;margin-bottom:2rem;position:relative;z-index:2}
+.step-title{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:0.8rem;color:var(--white)}
+.step-desc{font-size:0.78rem;color:var(--ash);line-height:1.6}
+.step-icon{width:40px;height:40px;border:1px solid rgba(212,168,83,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.step-icon svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.5}
+
+/* SUSTENTABILIDAD */
+.sustain{background:linear-gradient(135deg,#0d1a0d 0%,#0a0a09 50%,#111a0d 100%)}
+.sustain-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.sustain-items{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.sustain-item{padding:1.5rem;border:1px solid rgba(61,92,58,0.3);background:rgba(61,92,58,0.05);transition:all 0.3s}
+.sustain-item:hover{border-color:rgba(61,92,58,0.6);background:rgba(61,92,58,0.1)}
+.sustain-icon{width:32px;height:32px;margin-bottom:0.8rem}
+.sustain-icon svg{width:100%;height:100%;stroke:var(--green);fill:none;stroke-width:1.5}
+.sustain-item-title{font-size:0.8rem;font-weight:500;color:var(--cream);margin-bottom:0.4rem;letter-spacing:0.05em}
+.sustain-item-desc{font-size:0.72rem;color:var(--ash);line-height:1.5}
+.sustain-visual{position:relative}
+.sustain-main{width:100%;aspect-ratio:3/4;background:linear-gradient(180deg,#0d1a0d 0%,#1a2d1a 50%,#0a0a09 100%);display:flex;align-items:center;justify-content:center;border:1px solid rgba(61,92,58,0.2);position:relative;overflow:hidden}
+.leaf-line{position:absolute;width:1px;background:linear-gradient(to bottom,transparent,rgba(61,92,58,0.3),transparent);animation:leafGrow 4s ease-in-out infinite}
+.leaf-line:nth-child(1){left:20%;height:60%;top:20%;animation-delay:0s}
+.leaf-line:nth-child(2){left:40%;height:80%;top:10%;animation-delay:1s}
+.leaf-line:nth-child(3){left:60%;height:70%;top:15%;animation-delay:2s}
+.leaf-line:nth-child(4){left:80%;height:50%;top:25%;animation-delay:3s}
+@keyframes leafGrow{0%,100%{opacity:0.3;transform:scaleY(0.8)}50%{opacity:1;transform:scaleY(1)}}
+.sustain-badge{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);background:rgba(61,92,58,0.8);border:1px solid rgba(61,92,58,0.5);padding:1rem 2rem;text-align:center;white-space:nowrap}
+.sustain-badge-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white)}
+.sustain-badge-label{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+
+/* CASOS DE ÉXITO */
+.cases{background:var(--black)}
+.cases-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.cases-slider{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.case-card{background:var(--graphite);overflow:hidden;cursor:pointer;transition:transform 0.4s}
+.case-card:hover{transform:translateY(-6px)}
+.case-img{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.case-img-1{background:linear-gradient(135deg,#1a1510,#2d2010,#0d0a05)}
+.case-img-2{background:linear-gradient(135deg,#0d1520,#10203a,#050d1a)}
+.case-img-3{background:linear-gradient(135deg,#0d1a0d,#152a15,#080f08)}
+.case-info{padding:1.5rem}
+.case-location{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem}
+.case-title{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--white);margin-bottom:0.8rem}
+.case-metrics{display:flex;gap:1.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.06)}
+.case-metric-val{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--white)}
+.case-metric-label{font-size:0.6rem;color:var(--ash);text-transform:uppercase;letter-spacing:0.1em}
+
+/* CONTACTO */
+.contact{background:var(--graphite);position:relative;overflow:hidden}
+.contact-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,10rem);line-height:0.9;margin-bottom:4rem;letter-spacing:0.02em}
+.contact-headline span{display:block;color:rgba(255,255,255,0.1)}
+.contact-headline em{font-style:normal;color:var(--accent)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.contact-form{display:flex;flex-direction:column;gap:0;border:1px solid rgba(255,255,255,0.08)}
+.form-field{border-bottom:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column}
+.form-field:last-of-type{border-bottom:none}
+.form-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ash);padding:1.2rem 1.5rem 0.3rem;display:block}
+.form-input{background:transparent;border:none;outline:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:1rem;padding:0 1.5rem 1.2rem;font-weight:300}
+.form-input::placeholder{color:rgba(255,255,255,0.2)}
+.form-textarea{background:transparent;border:none;outline:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:1rem;padding:0 1.5rem 1.2rem;resize:none;height:120px;font-weight:300}
+.form-textarea::placeholder{color:rgba(255,255,255,0.2)}
+.form-submit{background:var(--accent);color:var(--black);border:none;padding:1.5rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all 0.3s;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.form-submit:hover{background:var(--white)}
+.form-submit-arrow{font-size:1.2rem;transition:transform 0.3s}
+.form-submit:hover .form-submit-arrow{transform:translateX(6px)}
+.contact-info{display:flex;flex-direction:column;gap:3rem}
+.contact-info-item{}
+.contact-info-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem}
+.contact-info-value{font-size:1rem;color:var(--white);font-weight:300}
+.contact-info-sub{font-size:0.8rem;color:var(--ash);margin-top:0.2rem}
+.whatsapp-float{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.2);color:#25d366;text-decoration:none;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.3s;margin-top:auto}
+.whatsapp-float:hover{background:rgba(37,211,102,0.2)}
+.wa-icon{width:20px;height:20px;fill:#25d366}
+
+/* FOOTER */
+footer{background:var(--black);padding:3rem 4rem;border-top:1px solid rgba(255,255,255,0.05)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.15em}
+.footer-logo span{color:var(--accent)}
+.footer-tagline{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ash)}
+.footer-links{display:flex;gap:2rem;list-style:none}
+.footer-links a{color:var(--ash);text-decoration:none;font-size:0.75rem;letter-spacing:0.08em;transition:color 0.3s}
+.footer-links a:hover{color:var(--accent)}
+.footer-copy{font-size:0.65rem;color:var(--stone);letter-spacing:0.08em}
+
+/* SCHEMATIC DRAWINGS (SVG inside cards) */
+.schematic-svg{width:100%;height:100%;opacity:0.6}
+
+/* DIVIDERS */
+.section-divider{height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,0.08),transparent);margin:0 4rem}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">ADN<span>.</span>MODULAR</div>
+  <ul class="nav-links">
+    <li><a href="#modelos">Modelos</a></li>
+    <li><a href="#turismo">Turismo</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#sustentabilidad">Sustentabilidad</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Solicitar Cotización</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-arc"></div>
+    <div class="hero-arc2"></div>
+  </div>
+  
+  <div class="arch-lines">
+    <div class="arch-line"></div>
+    <div class="arch-line"></div>
+    <div class="arch-line"></div>
+    <div class="arch-line"></div>
+  </div>
+  
+  <div class="module-blocks">
+    <div class="mod-block large">
+      <div class="mod-block-inner">
+        <svg class="schematic-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;opacity:0.3">
+          <rect x="20" y="20" width="360" height="160" fill="none" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+          <line x1="20" y1="80" x2="380" y2="80" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+          <line x1="200" y1="20" x2="200" y2="180" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+          <rect x="40" y="40" width="80" height="120" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+          <rect x="240" y="40" width="120" height="50" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+          <circle cx="340" cy="150" r="20" fill="none" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+          <text x="200" y="100" fill="rgba(212,168,83,0.2)" font-family="monospace" font-size="10" text-anchor="middle">90 m²</text>
+        </svg>
+        <div class="mod-tag">Residencial Premium</div>
+        <div class="mod-title">Casa Modular Serie A</div>
+        <div class="mod-dims">90 m² · 2 dormitorios · Jardín</div>
+      </div>
+    </div>
+    <div class="mod-block small">
+      <div class="mod-block-inner">
+        <div class="mod-tag">Oficina</div>
+        <div class="mod-title">Studio Exec</div>
+        <div class="mod-dims">30 m²</div>
+      </div>
+    </div>
+    <div class="mod-block small">
+      <div class="mod-block-inner">
+        <div class="mod-tag">Turismo</div>
+        <div class="mod-title">Glamping Pod</div>
+        <div class="mod-dims">20 m²</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="module-visual"></div>
+  
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Arquitectura del Futuro</span>
+    </div>
+    <h1 class="hero-h1">
+      DISEÑO
+      <em>MODULAR</em>
+      PREMIUM
+    </h1>
+    <p class="hero-sub">Construcción industrializada de alta gama. Módulos habitacionales, oficinas corporativas y soluciones turísticas con estética nórdica y precisión alemana.</p>
+    <div class="hero-ctas">
+      <a href="#modelos" class="btn-primary">Ver Modelos</a>
+      <a href="#contacto" class="btn-outline">Solicitar Cotización</a>
+    </div>
+  </div>
+  
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num" data-target="340">0</div>
+      <div class="hero-stat-label">Módulos Fabricados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" data-target="12">0</div>
+      <div class="hero-stat-label">Países</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" data-target="98">0</div>
+      <div class="hero-stat-label">Clientes Satisfechos</div>
+    </div>
+  </div>
+  
+  <div class="scroll-indicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Arquitectura Modular<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Contenedores Premium<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Oficinas Industrializadas<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Glamping Exclusivo<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hoteles Container<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Proyectos Gubernamentales<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Construcción en 30 días<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Diseño Escandinavo<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Arquitectura Modular<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Contenedores Premium<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Oficinas Industrializadas<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Glamping Exclusivo<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hoteles Container<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Proyectos Gubernamentales<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Construcción en 30 días<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Diseño Escandinavo<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SOBRE ADN MODULAR -->
+<section class="about" id="nosotros">
+  <div class="about-bg-text">ADN</div>
+  <div class="about-grid">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Sobre Nosotros</span>
+      </div>
+      <h2 class="section-title">DONDE LA<br>INGENIERÍA<br>ENCUENTRA<br>EL ARTE</h2>
+      <p class="section-body">ADN Modular redefine la arquitectura contemporánea combinando precisión industrial alemana con la estética nórdica más refinada. Cada módulo es una pieza de diseño pensada para durar generaciones.</p>
+      <p class="section-body" style="margin-top:1rem">Desde viviendas premium hasta complejos hoteleros y oficinas corporativas para las empresas más exigentes del mundo.</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">340+</div>
+          <div class="stat-label">Módulos fabricados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30</div>
+          <div class="stat-label">Días de entrega</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Países presentes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Satisfacción cliente</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-main-img">
+        <div class="about-corner tl"></div>
+        <div class="about-corner br"></div>
+        <div class="fab-icon">
+          <svg viewBox="0 0 60 60">
+            <rect x="5" y="20" width="50" height="30" rx="1"/>
+            <line x1="5" y1="35" x2="55" y2="35"/>
+            <line x1="20" y1="20" x2="20" y2="50"/>
+            <line x1="40" y1="20" x2="40" y2="50"/>
+            <line x1="5" y1="20" x2="5" y2="15"/>
+            <line x1="55" y1="20" x2="55" y2="15"/>
+            <line x1="5" y1="15" x2="55" y2="15"/>
+          </svg>
+        </div>
+        <div class="about-label">Planta de Fabricación · Tucumán, AR</div>
+      </div>
+      <div class="about-accent-card">
+        <div class="about-accent-num">15+</div>
+        <div class="about-accent-label">Años de experiencia en construcción modular</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CATÁLOGO -->
+<section class="catalog" id="modelos">
+  <div class="catalog-header">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Catálogo</span>
+      </div>
+      <h2 class="section-title">NUESTROS<br>MODELOS</h2>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterModels('all',this)">Todos</button>
+      <button class="filter-btn" onclick="filterModels('vivienda',this)">Vivienda</button>
+      <button class="filter-btn" onclick="filterModels('turismo',this)">Turismo</button>
+      <button class="filter-btn" onclick="filterModels('oficina',this)">Oficinas</button>
+      <button class="filter-btn" onclick="filterModels('premium',this)">Premium</button>
+    </div>
+  </div>
+  
+  <div class="catalog-grid" id="catalogGrid">
+    
+    <div class="model-card" data-cat="vivienda">
+      <div class="model-img">
+        <div class="model-img-inner">
+          <svg width="100%" height="100%" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <rect x="30" y="60" width="240" height="140" fill="rgba(139,111,71,0.1)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+            <rect x="30" y="40" width="240" height="20" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="60" y="100" width="60" height="100" fill="rgba(139,111,71,0.15)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="150" y="100" width="80" height="60" fill="rgba(139,111,71,0.1)" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+            <line x1="0" y1="200" x2="300" y2="200" stroke="rgba(212,168,83,0.15)" stroke-width="0.5"/>
+            <text x="150" y="20" fill="rgba(212,168,83,0.3)" font-size="9" text-anchor="middle" font-family="monospace">ALZADO FRONTAL · ESC 1:100</text>
+          </svg>
+        </div>
+        <div class="model-overlay">
+          <a href="#" class="model-action">Ver Planos</a>
+          <a href="#contacto" class="model-action">Cotizar</a>
+        </div>
+      </div>
+      <div class="model-info">
+        <span class="model-badge">20 m² · Vivienda</span>
+        <div class="model-name">Compact Studio</div>
+        <div class="model-desc">Microhábitat de alta eficiencia. Ideal para lotes pequeños, casas de huéspedes o primeras viviendas con diseño escandinavo.</div>
+        <div class="model-meta">
+          <div>
+            <div class="model-price">USD 28.000</div>
+            <div class="model-price-label">Precio base</div>
+          </div>
+          <a href="#contacto" class="model-cta-small">Personalizar →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="model-card" data-cat="vivienda premium">
+      <div class="model-img">
+        <div class="model-img-inner">
+          <svg width="100%" height="100%" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <rect x="20" y="50" width="260" height="150" fill="rgba(139,111,71,0.1)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+            <rect x="20" y="30" width="260" height="20" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="40" y="90" width="70" height="110" fill="rgba(139,111,71,0.15)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="130" y="90" width="130" height="70" fill="rgba(139,111,71,0.1)" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+            <rect x="130" y="170" width="130" height="30" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.15)" stroke-width="0.5"/>
+            <text x="150" y="20" fill="rgba(212,168,83,0.3)" font-size="9" text-anchor="middle" font-family="monospace">PLANTA BAJA · 60 m²</text>
+          </svg>
+        </div>
+        <div class="model-overlay">
+          <a href="#" class="model-action">Ver Planos</a>
+          <a href="#contacto" class="model-action">Cotizar</a>
+        </div>
+      </div>
+      <div class="model-info">
+        <span class="model-badge">60 m² · Premium</span>
+        <div class="model-name">Nordic House</div>
+        <div class="model-desc">Casa completa de dos módulos. Sala expansiva, cocina abierta y dormitorio suite. Revestimiento madera-acero inoxidable.</div>
+        <div class="model-meta">
+          <div>
+            <div class="model-price">USD 72.000</div>
+            <div class="model-price-label">Precio base</div>
+          </div>
+          <a href="#contacto" class="model-cta-small">Personalizar →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="model-card" data-cat="vivienda premium">
+      <div class="model-img">
+        <div class="model-img-inner">
+          <svg width="100%" height="100%" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <rect x="10" y="40" width="280" height="160" fill="rgba(139,111,71,0.08)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+            <rect x="10" y="20" width="280" height="20" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <line x1="150" y1="40" x2="150" y2="200" stroke="rgba(212,168,83,0.2)" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <rect x="30" y="60" width="100" height="80" fill="rgba(139,111,71,0.15)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="170" y="60" width="100" height="80" fill="rgba(139,111,71,0.15)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="60" y="150" width="180" height="40" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+            <text x="150" y="14" fill="rgba(212,168,83,0.3)" font-size="9" text-anchor="middle" font-family="monospace">MÓDULO DOBLE · 90 m²</text>
+          </svg>
+        </div>
+        <div class="model-overlay">
+          <a href="#" class="model-action">Ver Planos</a>
+          <a href="#contacto" class="model-action">Cotizar</a>
+        </div>
+      </div>
+      <div class="model-info">
+        <span class="model-badge">90 m² · Flagship</span>
+        <div class="model-name">Signature Residence</div>
+        <div class="model-desc">Nuestra pieza más icónica. Tres dormitorios, deck panorámico, techos de doble altura y sistema domotizado integrado.</div>
+        <div class="model-meta">
+          <div>
+            <div class="model-price">USD 118.000</div>
+            <div class="model-price-label">Precio base</div>
+          </div>
+          <a href="#contacto" class="model-cta-small">Personalizar →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="model-card" data-cat="turismo">
+      <div class="model-img">
+        <div class="model-img-inner">
+          <svg width="100%" height="100%" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <ellipse cx="150" cy="110" rx="120" ry="80" fill="rgba(139,111,71,0.05)" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+            <rect x="80" y="70" width="140" height="100" fill="rgba(139,111,71,0.12)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+            <ellipse cx="150" cy="70" rx="70" ry="30" fill="rgba(139,111,71,0.08)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="120" y="120" width="60" height="50" fill="rgba(212,168,83,0.08)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <text x="150" y="30" fill="rgba(212,168,83,0.3)" font-size="9" text-anchor="middle" font-family="monospace">GLAMPING POD · 20 m²</text>
+          </svg>
+        </div>
+        <div class="model-overlay">
+          <a href="#" class="model-action">Ver Planos</a>
+          <a href="#contacto" class="model-action">Cotizar</a>
+        </div>
+      </div>
+      <div class="model-info">
+        <span class="model-badge">20 m² · Turismo</span>
+        <div class="model-name">Glamping Pod</div>
+        <div class="model-desc">Experiencia de lujo en naturaleza. Ventanas panorámicas, cama king, baño premium y conexión energética solar.</div>
+        <div class="model-meta">
+          <div>
+            <div class="model-price">USD 22.000</div>
+            <div class="model-price-label">Por unidad</div>
+          </div>
+          <a href="#contacto" class="model-cta-small">Personalizar →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="model-card" data-cat="oficina">
+      <div class="model-img">
+        <div class="model-img-inner">
+          <svg width="100%" height="100%" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <rect x="20" y="40" width="260" height="160" fill="rgba(139,111,71,0.08)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+            <rect x="20" y="20" width="260" height="20" fill="rgba(212,168,83,0.05)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="40" y="60" width="100" height="60" fill="rgba(212,168,83,0.08)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="160" y="60" width="100" height="60" fill="rgba(212,168,83,0.08)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <rect x="40" y="140" width="220" height="50" fill="rgba(139,111,71,0.1)" stroke="rgba(212,168,83,0.2)" stroke-width="0.5"/>
+            <text x="150" y="14" fill="rgba(212,168,83,0.3)" font-size="9" text-anchor="middle" font-family="monospace">OFICINA CORPORATIVA · 30 m²</text>
+          </svg>
+        </div>
+        <div class="model-overlay">
+          <a href="#" class="model-action">Ver Planos</a>
+          <a href="#contacto" class="model-action">Cotizar</a>
+        </div>
+      </div>
+      <div class="model-info">
+        <span class="model-badge">30 m² · Oficina</span>
+        <div class="model-name">Executive Studio</div>
+        <div class="model-desc">Espacio corporativo plug-and-play. Instalado en 48 horas. Red eléctrica, HVAC, iluminación inteligente incluidos.</div>
+        <div class="model-meta">
+          <div>
+            <div class="model-price">USD 38.000</div>
+            <div class="model-price-label">Precio base</div>
+          </div>
+          <a href="#contacto" class="model-cta-small">Personalizar →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="model-card" data-cat="turismo premium">
+      <div class="model-img">
+        <div class="model-img-inner">
+          <svg width="100%" height="100%" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <rect x="10" y="30" width="280" height="170" fill="rgba(139,111,71,0.06)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+            <line x1="10" y1="100" x2="290" y2="100" stroke="rgba(212,168,83,0.15)" stroke-width="0.5" stroke-dasharray="6,4"/>
+            <rect x="30" y="50" width="100" height="40" fill="rgba(212,168,83,0.06)" stroke="rgba(212,168,83,0.25)" stroke-width="0.5"/>
+            <rect x="150" y="50" width="120" height="40" fill="rgba(212,168,83,0.06)" stroke="rgba(212,168,83,0.25)" stroke-width="0.5"/>
+            <rect x="30" y="120" width="240" height="60" fill="rgba(139,111,71,0.12)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+            <text x="150" y="20" fill="rgba(212,168,83,0.3)" font-size="9" text-anchor="middle" font-family="monospace">HOTEL CONTAINER · TIPO A</text>
+          </svg>
+        </div>
+        <div class="model-overlay">
+          <a href="#" class="model-action">Ver Planos</a>
+          <a href="#contacto" class="model-action">Cotizar</a>
+        </div>
+      </div>
+      <div class="model-info">
+        <span class="model-badge">Multi-módulo · Hotel</span>
+        <div class="model-name">Container Hotel</div>
+        <div class="model-desc">Sistema hotelero completo en contenedores. Escalable desde 8 hasta 80 habitaciones. Llave en mano, desde $12k/habitación.</div>
+        <div class="model-meta">
+          <div>
+            <div class="model-price">USD 12k+</div>
+            <div class="model-price-label">Por habitación</div>
+          </div>
+          <a href="#contacto" class="model-cta-small">Cotizar proyecto →</a>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- EXPERIENCIA INTERACTIVA -->
+<section class="experience" id="experiencia">
+  <div class="exp-grid">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Experiencia Interactiva</span>
+      </div>
+      <h2 class="section-title">EXPLORA<br>TU MÓDULO<br>EN 3D</h2>
+      <p class="section-body">Configura tu módulo en tiempo real. Cambia revestimientos, iluminación y distribución interior antes de hacer tu pedido.</p>
+      
+      <div style="margin-top:2rem">
+        <div class="exp-controls">
+          <div class="exp-control-item active" onclick="selectOption(this,'Madera Nórdica')">
+            <span class="exp-control-label">Revestimiento</span>
+            <span class="exp-control-value">Madera Nórdica</span>
+          </div>
+          <div class="exp-control-item" onclick="selectOption(this,'Corten Steel')">
+            <span class="exp-control-label">Material Exterior</span>
+            <span class="exp-control-value">Corten Steel</span>
+          </div>
+          <div class="exp-control-item" onclick="selectOption(this,'Día (6:00–20:00)')">
+            <span class="exp-control-label">Vista</span>
+            <span class="exp-control-value">Día (6:00–20:00)</span>
+          </div>
+          <div class="exp-control-item" onclick="selectOption(this,'Minimalista')">
+            <span class="exp-control-label">Interior</span>
+            <span class="exp-control-value">Minimalista</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="margin-top:2rem">
+        <a href="#contacto" class="btn-primary">Solicitar Recorrido Virtual</a>
+      </div>
+    </div>
+    
+    <div class="exp-viewer">
+      <div class="exp-hud">
+        <span class="hud-line">ADN-MOD · SER.A · 90m²</span>
+        <span class="hud-line" id="hudStatus">ROTACIÓN ACTIVA</span>
+      </div>
+      <div class="exp-viewer-inner">
+        <div style="perspective:600px;width:200px;height:200px">
+          <div class="module-3d" id="module3d">
+            <div class="face front"><span class="face-label">FRONT</span></div>
+            <div class="face back"><span class="face-label">BACK</span></div>
+            <div class="face left"><span class="face-label">LEFT</span></div>
+            <div class="face right"><span class="face-label">RIGHT</span></div>
+            <div class="face top"><span class="face-label">TOP</span></div>
+            <div class="face bottom"></div>
+          </div>
+        </div>
+        <div class="exp-crosshair"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TURISMO Y GOBIERNOS -->
+<section class="tourism" id="turismo">
+  <div class="tourism-header">
+    <div class="section-eyebrow" style="justify-content:center">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Turismo & Gobiernos</span>
+    </div>
+    <h2 class="section-title" style="text-align:center">SOLUCIONES PARA<br>CADA TERRITORIO</h2>
+  </div>
+  
+  <div class="tourism-grid">
+    <div class="tour-card featured">
+      <div class="tour-card-bg mountains"></div>
+      <div class="tour-gradient"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.2" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="200,50 350,350 50,350" fill="none" stroke="rgba(212,168,83,0.5)" stroke-width="0.5"/>
+        <polygon points="200,80 320,350 80,350" fill="none" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+        <rect x="160" y="320" width="80" height="80" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+        <rect x="170" y="340" width="25" height="60" fill="rgba(212,168,83,0.15)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+        <rect x="205" y="360" width="25" height="40" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+      </svg>
+      <div class="tour-tag">Turismo Premium</div>
+      <div class="tour-title">Glamping de Montaña</div>
+      <div class="tour-body">Pods autosustentables en entornos naturales extremos. Paneles solares, heating radiante y vistas 360° sin huella arquitectónica visible.</div>
+      <a href="#contacto" class="tour-link">Ver proyecto completo <span class="tour-link-arrow">→</span></a>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-card-bg desert"></div>
+      <div class="tour-gradient"></div>
+      <div class="tour-tag">Institucional</div>
+      <div class="tour-title">Oficinas Municipales</div>
+      <div class="tour-body">Espacios oficiales instalados en 30 días. Accesibilidad total, branding institucional y eficiencia energética clase A.</div>
+      <a href="#contacto" class="tour-link">Ver proyecto <span class="tour-link-arrow">→</span></a>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-card-bg coast"></div>
+      <div class="tour-gradient"></div>
+      <div class="tour-tag">Hospitalidad</div>
+      <div class="tour-title">Resort Container</div>
+      <div class="tour-body">Complejo hotelero con 40 suites. ROI en 3 años. Instalación sin obra civil. Ideal para costas, lagunas y paisajes protegidos.</div>
+      <a href="#contacto" class="tour-link">Ver proyecto <span class="tour-link-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO INDUSTRIAL -->
+<section class="process" id="proceso">
+  <div class="section-eyebrow">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">Proceso de Fabricación</span>
+  </div>
+  <h2 class="section-title">DE LA FÁBRICA<br>A TU TERRENO</h2>
+  
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="1"/><line x1="6" y1="7" x2="14" y2="7"/><line x1="6" y1="10" x2="14" y2="10"/><line x1="6" y1="13" x2="10" y2="13"/></svg>
+      </div>
+      <div class="step-dot"></div>
+      <div class="step-title">Diseño & Ingeniería</div>
+      <div class="step-desc">Proyecto arquitectónico personalizado con BIM 3D, planos estructurales y renders hiperrealistas. Aprobación técnica en 5 días.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 20 20"><rect x="2" y="8" width="16" height="10" rx="1"/><path d="M6 8V6a4 4 0 0 1 8 0v2"/><circle cx="10" cy="13" r="2"/></svg>
+      </div>
+      <div class="step-dot"></div>
+      <div class="step-title">Fabricación Industrial</div>
+      <div class="step-desc">Producción en planta controlada. Soldadura robotizada, corte CNC, aislación térmica premium. Control de calidad ISO en cada etapa.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 20 20"><rect x="2" y="10" width="16" height="8" rx="1"/><path d="M2 10 L6 4 L14 4 L18 10"/><circle cx="6" cy="16" r="2"/><circle cx="14" cy="16" r="2"/></svg>
+      </div>
+      <div class="step-dot"></div>
+      <div class="step-title">Logística & Transporte</div>
+      <div class="step-desc">Traslado en transporte especializado a cualquier punto del país o el mundo. Gestión aduanera y seguro de carga incluidos.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 20 20"><polygon points="10,2 18,18 2,18"/><line x1="10" y1="8" x2="10" y2="13"/><circle cx="10" cy="15" r="1"/></svg>
+      </div>
+      <div class="step-dot"></div>
+      <div class="step-title">Instalación & Entrega</div>
+      <div class="step-desc">Montaje en sitio en 1 a 5 días. Conexión de instalaciones, finishing exterior e interior. Módulo 100% habitable al momento de la entrega.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTENTABILIDAD -->
+<section class="sustain" id="sustentabilidad">
+  <div class="sustain-grid">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line" style="background:var(--green)"></div>
+        <span class="section-eyebrow-text" style="color:var(--green)">Sustentabilidad</span>
+      </div>
+      <h2 class="section-title">CONSTRUIR<br>BIEN. VIVIR<br>MEJOR.</h2>
+      <p class="section-body">La arquitectura modular es por naturaleza la opción más responsable. Menos desperdicio, menor huella de carbono y materiales que duran décadas.</p>
+      <div class="sustain-items">
+        <div class="sustain-item">
+          <div class="sustain-icon">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="6"/><path d="M8 28 Q8 20 16 20 Q24 20 24 28"/></svg>
+          </div>
+          <div class="sustain-item-title">Paneles Solares</div>
+          <div class="sustain-item-desc">Sistema fotovoltaico integrado desde diseño</div>
+        </div>
+        <div class="sustain-item">
+          <div class="sustain-icon">
+            <svg viewBox="0 0 32 32"><rect x="4" y="20" width="24" height="8" rx="1"/><path d="M4 20 Q16 4 28 20"/><line x1="16" y1="4" x2="16" y2="20"/></svg>
+          </div>
+          <div class="sustain-item-title">Aislación AAA</div>
+          <div class="sustain-item-desc">60% menos consumo energético vs construcción tradicional</div>
+        </div>
+        <div class="sustain-item">
+          <div class="sustain-icon">
+            <svg viewBox="0 0 32 32"><path d="M16 4 Q24 12 20 20 Q16 28 8 24 Q2 18 8 12 Q12 8 16 4"/></svg>
+          </div>
+          <div class="sustain-item-title">Contenedores Reciclados</div>
+          <div class="sustain-item-desc">Segunda vida para estructuras de acero de alta resistencia</div>
+        </div>
+        <div class="sustain-item">
+          <div class="sustain-icon">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><line x1="16" y1="4" x2="16" y2="10"/><line x1="16" y1="22" x2="16" y2="28"/><line x1="4" y1="16" x2="10" y2="16"/><line x1="22" y1="16" x2="28" y2="16"/></svg>
+          </div>
+          <div class="sustain-item-title">Huella Mínima</div>
+          <div class="sustain-item-desc">Sin excavaciones, sin hormigón masivo, sin contaminación de suelo</div>
+        </div>
+      </div>
+    </div>
+    <div class="sustain-visual">
+      <div class="sustain-main">
+        <div class="leaf-line"></div>
+        <div class="leaf-line"></div>
+        <div class="leaf-line"></div>
+        <div class="leaf-line"></div>
+        <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+          <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(61,92,58,0.3)" stroke-width="0.5"/>
+          <circle cx="80" cy="80" r="50" fill="none" stroke="rgba(61,92,58,0.2)" stroke-width="0.5"/>
+          <circle cx="80" cy="80" r="30" fill="none" stroke="rgba(61,92,58,0.4)" stroke-width="0.5"/>
+          <path d="M80 80 Q100 40 120 80 Q100 100 80 80" fill="rgba(61,92,58,0.15)" stroke="rgba(61,92,58,0.4)" stroke-width="0.5"/>
+          <path d="M80 80 Q40 60 50 90 Q65 110 80 80" fill="rgba(61,92,58,0.1)" stroke="rgba(61,92,58,0.3)" stroke-width="0.5"/>
+        </svg>
+        <div class="sustain-badge">
+          <div class="sustain-badge-num">−70%</div>
+          <div class="sustain-badge-label">Menos residuos de construcción</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS DE ÉXITO -->
+<section class="cases" id="proyectos">
+  <div class="cases-header">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Casos de Éxito</span>
+      </div>
+      <h2 class="section-title">PROYECTOS<br>REALIZADOS</h2>
+    </div>
+    <a href="#contacto" class="btn-outline">Ver Todos los Proyectos</a>
+  </div>
+  
+  <div class="cases-slider">
+    <div class="case-card">
+      <div class="case-img case-img-1">
+        <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="opacity:0.4">
+          <rect x="20" y="30" width="160" height="80" fill="rgba(139,111,71,0.15)" stroke="rgba(212,168,83,0.4)" stroke-width="0.5"/>
+          <rect x="20" y="20" width="160" height="10" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+          <rect x="40" y="50" width="40" height="60" fill="rgba(139,111,71,0.2)" stroke="rgba(212,168,83,0.3)" stroke-width="0.5"/>
+          <rect x="100" y="60" width="60" height="50" fill="rgba(139,111,71,0.15)" stroke="rgba(212,168,83,0.25)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="case-info">
+        <div class="case-location">Mendoza, Argentina</div>
+        <div class="case-title">Complejo Vitivinícola Las Rocas</div>
+        <div style="font-size:0.78rem;color:var(--ash);line-height:1.6">8 habitaciones premium + lodge central + sala de cata. Entregado en 45 días desde firma de contrato.</div>
+        <div class="case-metrics">
+          <div>
+            <div class="case-metric-val">45</div>
+            <div class="case-metric-label">Días obra</div>
+          </div>
+          <div>
+            <div class="case-metric-val">8</div>
+            <div class="case-metric-label">Módulos</div>
+          </div>
+          <div>
+            <div class="case-metric-val">USD 280k</div>
+            <div class="case-metric-label">Inversión total</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="case-card">
+      <div class="case-img case-img-2">
+        <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="opacity:0.4">
+          <rect x="10" y="20" width="180" height="90" fill="rgba(20,50,80,0.3)" stroke="rgba(100,150,212,0.4)" stroke-width="0.5"/>
+          <line x1="10" y1="60" x2="190" y2="60" stroke="rgba(100,150,212,0.2)" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <rect x="30" y="30" width="60" height="80" fill="rgba(20,50,80,0.4)" stroke="rgba(100,150,212,0.3)" stroke-width="0.5"/>
+          <rect x="110" y="30" width="60" height="80" fill="rgba(20,50,80,0.4)" stroke="rgba(100,150,212,0.3)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="case-info">
+        <div class="case-location">Buenos Aires, Argentina</div>
+        <div class="case-title">Campus Corporativo TechAR</div>
+        <div style="font-size:0.78rem;color:var(--ash);line-height:1.6">24 módulos de oficina interconectados. Hub tecnológico para 200 empleados. Cero obra civil.</div>
+        <div class="case-metrics">
+          <div>
+            <div class="case-metric-val">30</div>
+            <div class="case-metric-label">Días obra</div>
+          </div>
+          <div>
+            <div class="case-metric-val">24</div>
+            <div class="case-metric-label">Módulos</div>
+          </div>
+          <div>
+            <div class="case-metric-val">200</div>
+            <div class="case-metric-label">Empleados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="case-card">
+      <div class="case-img case-img-3">
+        <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="opacity:0.4">
+          <ellipse cx="100" cy="110" rx="80" ry="30" fill="rgba(61,92,58,0.1)" stroke="rgba(61,92,58,0.3)" stroke-width="0.5"/>
+          <rect x="60" y="40" width="80" height="70" fill="rgba(61,92,58,0.15)" stroke="rgba(61,92,58,0.4)" stroke-width="0.5"/>
+          <ellipse cx="100" cy="40" rx="40" ry="15" fill="rgba(61,92,58,0.1)" stroke="rgba(61,92,58,0.3)" stroke-width="0.5"/>
+          <rect x="80" y="80" width="40" height="30" fill="rgba(61,92,58,0.2)" stroke="rgba(61,92,58,0.3)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="case-info">
+        <div class="case-location">Salta, Argentina</div>
+        <div class="case-title">Ecohotel Yungas Reserve</div>
+        <div style="font-size:0.78rem;color:var(--ash);line-height:1.6">12 pods premium en reserva natural. 100% energía solar. Primer hotel modular certificado LEED en Latinoamérica.</div>
+        <div class="case-metrics">
+          <div>
+            <div class="case-metric-val">60</div>
+            <div class="case-metric-label">Días obra</div>
+          </div>
+          <div>
+            <div class="case-metric-val">12</div>
+            <div class="case-metric-label">Habitaciones</div>
+          </div>
+          <div>
+            <div class="case-metric-val">LEED</div>
+            <div class="case-metric-label">Certificación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="contact-headline">
+    <span>CONSTRUYAMOS</span>
+    <em>EL FUTURO</em>
+    <span>JUNTOS.</span>
+  </div>
+  
+  <div class="contact-grid">
+    <div>
+      <div class="section-eyebrow" style="margin-bottom:1.5rem">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Solicitar Cotización</span>
+      </div>
+      <div class="contact-form">
+        <div class="form-field">
+          <label class="form-label">Nombre completo</label>
+          <input class="form-input" type="text" placeholder="Ej. Juan Martínez">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email corporativo</label>
+          <input class="form-input" type="email" placeholder="nombre@empresa.com">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Tipo de proyecto</label>
+          <input class="form-input" type="text" placeholder="Vivienda / Hotel / Oficina / Gobierno">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Mensaje</label>
+          <textarea class="form-textarea" placeholder="Describí tu proyecto ideal..."></textarea>
+        </div>
+        <button class="form-submit">
+          Enviar Solicitud
+          <span class="form-submit-arrow">→</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="contact-info-label">Oficina Central</div>
+        <div class="contact-info-value">Tucumán, Argentina</div>
+        <div class="contact-info-sub">Av. Roca 1200, Piso 4 · (+54) 381 400-0000</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Planta de Fabricación</div>
+        <div class="contact-info-value">Parque Industrial Norte</div>
+        <div class="contact-info-sub">Tucumán · Visitas con turno previo</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Tiempo de Respuesta</div>
+        <div class="contact-info-value">Menos de 24 horas</div>
+        <div class="contact-info-sub">Lunes a viernes · 9:00 a 18:00</div>
+      </div>
+      <a href="https://wa.me/5493810000000" class="whatsapp-float">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+        </svg>
+        Chatear por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">ADN<span>.</span>MODULAR</div>
+      <div class="footer-tagline" style="margin-top:0.4rem">Arquitectura Modular · Tucumán, Argentina</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#modelos">Catálogo</a></li>
+      <li><a href="#turismo">Turismo</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 ADN Modular. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 4 + 'px';
+  cursor.style.top = my - 4 + 'px';
+});
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx - 16 + 'px';
+  ring.style.top = ry - 16 + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a,button,.filter-btn,.model-card,.tour-card,.case-card,.exp-control-item').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(3)'; ring.style.transform = 'scale(1.5)'; ring.style.borderColor = 'rgba(212,168,83,0.8)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; ring.style.borderColor = 'rgba(212,168,83,0.5)'; });
+});
+
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + (el.dataset.target === '98' ? '%' : '+');
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+const heroObs = new IntersectionObserver(entries => { if (entries[0].isIntersecting) { animateCounters(); heroObs.disconnect(); } }, { threshold: 0.5 });
+const heroSection = document.querySelector('.hero');
+if (heroSection) heroObs.observe(heroSection);
+
+function filterModels(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.model-card').forEach(card => {
+    const cats = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+  });
+}
+
+function selectOption(el, val) {
+  document.querySelectorAll('.exp-control-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  const hud = document.getElementById('hudStatus');
+  hud.textContent = val.toUpperCase().substring(0,20);
+}
+
+document.querySelector('.form-submit').addEventListener('click', function() {
+  const orig = this.innerHTML;
+  this.innerHTML = 'Enviado — Te contactamos pronto →';
+  this.style.background = '#3d5c3a';
+  setTimeout(() => { this.innerHTML = orig; this.style.background = ''; }, 3000);
+});
+
+const navLinks = document.querySelectorAll('.nav-links a, .nav-cta, .footer-links a');
+navLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.stat-card,.model-card,.step,.sustain-item,.case-card,.tour-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
